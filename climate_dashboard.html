@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climate Change Dashboard</title>
+<style>
+  :root { --bg:#eef4f5; --card:#fff; --text:#12303a; --heat:#c8422f; --cool:#2a7f8f; }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme:dark; --bg:#0f2229; --card:#18333c; --text:#e8f1f2; --heat:#ff7a63; --cool:#6cc5d4; }
+  }
+  body { margin:0; padding:24px; background:var(--bg); color:var(--text); font-family:system-ui, sans-serif; }
+  main { max-width:760px; margin:auto; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:16px; }
+  .card, section { background:var(--card); border-radius:8px; padding:16px; }
+  .card strong { display:block; font-size:2rem; color:var(--heat); }
+  section { margin-top:16px; overflow-x:auto; }
+  svg { width:100%; height:auto; fill:currentColor; font-size:13px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:8px; border-bottom:1px solid var(--bg); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Global temperature change</h1>
+
+  <div class="cards">
+    <div class="card">Anomaly in 2026<strong>1.01 °C</strong></div>
+    <div class="card">Change since 2000<strong>+0.75 °C</strong></div>
+    <div class="card">Warming per decade<strong>0.18 °C</strong></div>
+  </div>
+
+  <section>
+    <h2>Temperature (solid) and trend (dashed)</h2>
+    <svg viewBox="0 0 620 290" role="img" aria-label="Temperature anomaly rising from 0.26 to 1.01 degrees between 1980 and 2020">
+      <path d="M50 260H600 M50 160H600 M50 60H600" stroke="currentColor" opacity=".2"/>
+      <text x="5" y="264">0.0°</text><text x="5" y="164">0.5°</text><text x="5" y="64">1.0°</text>
+      <polyline points="60,208 190,170 320,182 450,116 580,58" fill="none" style="stroke:var(--heat)" stroke-width="4"/>
+      <line x1="60" y1="218" x2="580" y2="76" style="stroke:var(--cool)" stroke-width="3" stroke-dasharray="8 6"/>
+      <g text-anchor="middle">
+        <text x="60" y="282">2000</text><text x="190" y="282">2005</text><text x="320" y="282">2015</text>
+        <text x="450" y="282">2025</text><text x="580" y="282">2026</text>
+      </g>
+    </svg>
+  </section>
+
+  <section>
+    <h2>Data</h2>
+    <table>
+      <tr><th>Year</th><th>Anomaly (°C)</th></tr>
+      <tr><td>2000</td><td>0.26</td></tr>
+      <tr><td>2005</td><td>0.45</td></tr>
+      <tr><td>2015</td><td>0.39</td></tr>
+      <tr><td>2025</td><td>0.72</td></tr>
+      <tr><td>2026</td><td>1.01</td></tr>
+    </table>
+    <p>Approximate NASA values, compared with the 2000–2026 average.</p>
+  </section>
+</main>
+</body>
+</html>
